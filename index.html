@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website and Clipboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Main Container -->
+    <div class="bg-white p-8 rounded-2xl shadow-xl max-w-lg w-full text-center">
+
+        <!-- Header -->
+        <h1 class="text-3xl font-bold mb-4 text-indigo-700">Open a Website and Copy a URL</h1>
+        <p class="mb-6 text-gray-600">
+            Run this URL, click downloads, virus.bat, right click virus.bat and click run as administrator, click yes if a question appeared
+        </p>
+
+        <!-- Link Section -->
+        <div class="mb-8">
+            <h2 class="text-xl font-semibold mb-2 text-indigo-600">1. Open the Website</h2>
+            <p class="mb-4">
+                Click the button below to navigate to GitHub. This is the standard, secure way to open a website from a web page.
+            </p>
+            <a href="https://codeload.github.com/windows10do/aaaaaaaaaaaa/zip/refs/heads/main" target="_blank" class="inline-block px-6 py-3 bg-indigo-500 text-white font-medium text-lg rounded-full shadow-lg hover:bg-indigo-600 transition-colors duration-300">
+                Go to GitHub
+            </a>
+        </div>
+
+        <!-- Copy to Clipboard Section -->
+        <div>
+            <h2 class="text-xl font-semibold mb-2 text-indigo-600">2. Copy the URL</h2>
+            <p class="mb-4">
+                Click this button to copy the GitHub URL to your clipboard.
+            </p>
+            <button id="copyButton" class="px-6 py-3 bg-teal-500 text-white font-medium text-lg rounded-full shadow-lg hover:bg-teal-600 transition-colors duration-300">
+                Copy "https://github.com"
+            </button>
+            <div id="messageBox" class="mt-4 p-3 bg-gray-200 text-gray-700 rounded-lg hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        // Get references to the button and message box
+        const copyButton = document.getElementById('copyButton');
+        const messageBox = document.getElementById('messageBox');
+
+        // Function to show a temporary message
+        function showMessage(text, isError = false) {
+            messageBox.textContent = text;
+            messageBox.style.display = 'block';
+            if (isError) {
+                messageBox.classList.add('bg-red-200', 'text-red-800');
+                messageBox.classList.remove('bg-gray-200', 'text-gray-700');
+            } else {
+                messageBox.classList.add('bg-gray-200', 'text-gray-700');
+                messageBox.classList.remove('bg-red-200', 'text-red-800');
+            }
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 3000); // Hide the message after 3 seconds
+        }
+
+        // Add a click event listener to the copy button
+        copyButton.addEventListener('click', () => {
+            // The text you want to copy
+            const textToCopy = 'https://github.com';
+            
+            // Create a temporary textarea element
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            
+            // Select the text
+            tempInput.select();
+            
+            // Use the deprecated but reliable document.execCommand('copy') for iFrame compatibility
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showMessage('URL copied to clipboard! ?');
+                } else {
+                    showMessage('Copying failed. Please try again. ?', true);
+                }
+            } catch (err) {
+                showMessage('An error occurred during copying. ?', true);
+            }
+            
+            // Clean up by removing the temporary element
+            document.body.removeChild(tempInput);
+        });
+    </script>
+
+</body>
+</html>
